@@ -1,8 +1,8 @@
-TI SUPORTE AVANÇADO V10.2 PROFESSIONAL — SWIRI CONNECTOR
+TI SUPORTE AVANÇADO V10.3 PROFESSIONAL — SWIRI CONNECTOR
 
 CONTEÚDO
-- index.html: aplicação V10.2 com conector SWIRI opcional.
-- sw.js: cache PWA atualizado para V10.2.
+- index.html: aplicação V10.3 com conector SWIRI opcional.
+- sw.js: cache PWA atualizado para V10.3.
 
 INTEGRAÇÃO
 1. No SWIRI, crie/ative uma integração no workspace e emita a credencial pelo fluxo administrativo de integração (rota provision do swiri-ingest). Copie o token, exibido uma única vez.
@@ -29,7 +29,7 @@ ESCOPO E LIMITES
 - A credencial fica em sessionStorage durante a sessão; não é criptografia de dados locais. Não compartilhe o dispositivo/sessão.
 
 PUBLICAÇÃO
-Substitua os arquivos da versão anterior pelos arquivos deste pacote, mantendo os demais recursos estáticos (manifest, ícones, logos e coletor). Atualize o coletor para o nome V10.2 se ele for incluído no pacote. Publique em HTTPS.
+Substitua os arquivos da versão anterior pelos arquivos deste pacote, mantendo os demais recursos estáticos (manifest, ícones, logos e coletor). Atualize o coletor para o nome V10.3 se ele for incluído no pacote. Publique em HTTPS.
 
 QA REALIZADO NESTA ENTREGA
 - Verificação estrutural dos pontos de inserção do HTML.
@@ -38,3 +38,18 @@ QA REALIZADO NESTA ENTREGA
 - Verificação de que a credencial não é gravada no localStorage nem incluída em backup.
 - Não foi executado envio real contra workspace de produção; depende da credencial, do provider e da origem autorizada.
 - Não foi feito teste manual em Windows/Android.
+
+
+RETORNO DE INTELIGÊNCIA — V10.3
+- O endpoint /results foi adicionado à Edge Function swiri-ingest (versão 10).
+- A consulta usa o token de integração ativo e limita todos os resultados ao workspace vinculado à credencial.
+- Retorna até 30 registros por categoria (máximo permitido pela rota: 50): detecções, observações UEBA pseudonimizadas, incidentes e recomendações/ações propostas.
+- O retorno é somente leitura. Nenhuma ação, playbook, correção, bloqueio ou alteração de ativo é executado.
+- A rota de resultados não consome a cota de ingestão de eventos.
+- Cada consulta é registrada em swiri_audit_events com a identidade da integração e contagem de resultados, sem registrar o conteúdo retornado.
+- A consulta requer a origem publicada autorizada em SWIRI_ALLOWED_ORIGINS e credencial não revogada.
+
+QA V10.3
+- Backend SWIRI Ingest redeployado com rota /results; função ativa na versão 10.
+- Validação de sintaxe e estrutura do frontend executada após edição.
+- Consulta real de produção depende de token válido e workspace com dados; não foi fabricado token nem realizado acesso a dados de cliente.
